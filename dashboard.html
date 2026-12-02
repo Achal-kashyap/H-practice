@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – FOCUSFLOW</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
+          <a href="syllabus.html" class="nav-item" data-page="syllabus">Exam Syllabus</a>
+          <a href="planner.html" class="nav-item" data-page="planner">Study Planner</a>
+          <a href="pomodoro.html" class="nav-item" data-page="pomodoro">Pomodoro Timer</a>
+          <a href="tasks.html" class="nav-item" data-page="tasks">Task Manager</a>
+          <a href="notes.html" class="nav-item" data-page="notes">Revision Notes</a>
+          <a href="grades.html" class="nav-item" data-page="grades">Grades &amp; GPA</a>
+          <a href="analytics.html" class="nav-item" data-page="analytics">Analytics</a>
+          <a href="habits.html" class="nav-item" data-page="habits">Habit Tracker</a>
+          <a href="journal.html" class="nav-item" data-page="journal">Study Journal</a>
+          <a href="resources.html" class="nav-item" data-page="resources">Study Resources</a>
+          <a href="integrations.html" class="nav-item" data-page="integrations">API &amp; Sync Hub</a>
+          <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-profile-link">
+          <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">Maya Chen</span>
+            <span class="sidebar-user-goal" id="sidebar-user-goal">B.S. Computer Science</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <a href="index.html" class="topbar-home-link">Home</a>
+            <span>/</span>
+            <strong>Dashboard</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost btn-sm topbar-home-btn">&larr; Home</a>
+          <a href="planner.html" class="btn btn-secondary btn-sm">Add Study Block</a>
+          <a href="pomodoro.html" class="btn btn-primary btn-sm">Quick-Start Pomodoro</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="page-header">
+          <div>
+            <p class="meta-line" id="dash-current-date">Today</p>
+            <h1 class="page-title" id="dash-greeting">Welcome back, Maya</h1>
+            <p class="page-subtitle" id="dash-academic-goal">Focus on high-impact study sessions and stay ahead of upcoming deadlines.</p>
+          </div>
+          <div class="goal-pill-card">
+            <div class="goal-head">
+              <span>Daily Study Goal</span>
+              <strong class="mono-num" id="dash-goal-fraction">0.0 / 4.5h</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="dash-goal-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Summary Strip -->
+        <section class="kpi-grid" aria-label="Productivity Summary">
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Total Study Hours</span>
+            <strong class="kpi-value mono-num" id="kpi-total-hours">0.0h</strong>
+            <span class="kpi-meta" id="kpi-today-minutes">0 min logged today</span>
+          </article>
+
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Completed Tasks</span>
+            <strong class="kpi-value mono-num" id="kpi-completed-tasks">0 / 0</strong>
+            <span class="kpi-meta" id="kpi-task-rate">0% completion rate</span>
+          </article>
+
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Current Focus Streak</span>
+            <strong class="kpi-value mono-num" id="kpi-streak">0 days</strong>
+            <span class="kpi-meta">Consistent active study days</span>
+          </article>
+
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Productivity Score</span>
+            <strong class="kpi-value mono-num" id="kpi-score" style="color: var(--mint);">0</strong>
+            <span class="kpi-meta">Study · Tasks · Habits index</span>
+          </article>
+        </section>
+
+        <!-- Primary Dashboard Grid -->
+        <section class="dash-main-grid">
+          <!-- Recommended Next Task + Today's Schedule -->
+          <div class="dash-col">
+            <article class="surface-card recommended-card">
+              <div class="section-heading-row">
+                <div>
+                  <span class="kpi-label">Recommended Next Task</span>
+                  <h2 class="section-title" id="rec-task-title">Loading task...</h2>
+                </div>
+                <a href="tasks.html" class="btn btn-ghost btn-sm">All Tasks</a>
+              </div>
+              <p class="rec-desc" id="rec-task-desc"></p>
+              <div class="meta-line" id="rec-task-meta" style="margin-bottom: 18px;"></div>
+              <div class="rec-actions">
+                <button type="button" class="btn btn-mint btn-sm" id="rec-complete-btn">Mark Completed</button>
+                <a href="pomodoro.html" class="btn btn-primary btn-sm" id="rec-focus-btn">Start 25m Focus</a>
+              </div>
+            </article>
+
+            <article class="surface-card">
+              <div class="section-heading-row">
+                <h2 class="section-title">Today's Schedule</h2>
+                <a href="planner.html" class="btn btn-ghost btn-sm">Manage Planner</a>
+              </div>
+              <div class="schedule-list" id="dash-today-schedule"></div>
+            </article>
+          </div>
+
+          <!-- Weekly Progress + Upcoming + Recent Activity -->
+          <div class="dash-col">
+            <article class="surface-card">
+              <div class="section-heading-row">
+                <h2 class="section-title">Weekly Study Progress</h2>
+                <span class="mono-num meta-line" id="dash-weekly-total">0.0h this week</span>
+              </div>
+              <div class="dash-week-chart" id="dash-week-chart"></div>
+            </article>
+
+            <article class="surface-card">
+              <div class="section-heading-row">
+                <h2 class="section-title">Upcoming Study Sessions</h2>
+                <a href="planner.html" class="btn btn-ghost btn-sm">Full Week</a>
+              </div>
+              <div class="schedule-list" id="dash-upcoming-list"></div>
+            </article>
+
+            <article class="surface-card">
+              <div class="section-heading-row">
+                <h2 class="section-title">Recent Activities</h2>
+                <a href="analytics.html" class="btn btn-ghost btn-sm">Analytics</a>
+              </div>
+              <div class="activity-list" id="dash-activity-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</body>
+</html>

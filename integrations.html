@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API &amp; Academic Sync Hub – FOCUSFLOW</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/integrations.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
+          <a href="syllabus.html" class="nav-item" data-page="syllabus">Exam Syllabus</a>
+          <a href="planner.html" class="nav-item" data-page="planner">Study Planner</a>
+          <a href="pomodoro.html" class="nav-item" data-page="pomodoro">Pomodoro Timer</a>
+          <a href="tasks.html" class="nav-item" data-page="tasks">Task Manager</a>
+          <a href="notes.html" class="nav-item" data-page="notes">Revision Notes</a>
+          <a href="grades.html" class="nav-item" data-page="grades">Grades &amp; GPA</a>
+          <a href="analytics.html" class="nav-item" data-page="analytics">Analytics</a>
+          <a href="habits.html" class="nav-item" data-page="habits">Habit Tracker</a>
+          <a href="journal.html" class="nav-item" data-page="journal">Study Journal</a>
+          <a href="resources.html" class="nav-item" data-page="resources">Study Resources</a>
+          <a href="integrations.html" class="nav-item" data-page="integrations">API &amp; Sync Hub</a>
+          <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-profile-link">
+          <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">Maya Chen</span>
+            <span class="sidebar-user-goal" id="sidebar-user-goal">B.S. Computer Science</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <a href="index.html" class="topbar-home-link">Home</a>
+            <span>/</span>
+            <strong>API &amp; Academic Sync Hub</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost btn-sm topbar-home-btn">&larr; Home</a>
+          <a href="syllabus.html" class="btn btn-primary btn-sm">Open Syllabus Divider</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="page-header">
+          <div>
+            <h1 class="page-title">API &amp; Academic Sync Hub</h1>
+            <p class="page-subtitle">Preview syllabus parser, calendar sync, and LMS deadline connectors.</p>
+          </div>
+        </section>
+
+        <!-- 3-Step Visual Pipeline -->
+        <section class="surface-card pipeline-panel">
+          <div class="section-heading-row">
+            <div>
+              <span class="meta-line">Sync Architecture</span>
+              <h2 class="section-title">How Syllabus APIs Divide Exam Workload</h2>
+            </div>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipeline-step">
+              <span class="step-num mono-num">01</span>
+              <h3>Course Input</h3>
+              <p>Parse syllabus outlines or fetch exam dates from your LMS.</p>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-step active-step">
+              <span class="step-num mono-num">02</span>
+              <h3>Division Engine</h3>
+              <p>Splits chapters evenly across remaining days and Pomodoro targets.</p>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-step">
+              <span class="step-num mono-num">03</span>
+              <h3>Planner Sync</h3>
+              <p>Pushes daily units into Study Planner blocks automatically.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual API Connector Cards -->
+        <section class="integrations-grid" id="integrations-grid"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Visual Endpoint Preview Modal -->
+  <div class="modal-backdrop" id="integration-modal" aria-hidden="true" role="dialog" aria-labelledby="int-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="int-modal-title">API Mapping Preview</h2>
+        <button type="button" class="btn-icon" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="int-modal-body">
+        <p class="meta-line" id="int-modal-cat" style="margin-bottom: 8px;">Connector</p>
+        <p id="int-modal-desc" style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;"></p>
+        <div class="code-preview-block">
+          <span class="code-label">Planned Endpoint</span>
+          <code id="int-modal-endpoint">POST /api/v1/syllabus/divide</code>
+        </div>
+        <div class="code-preview-block" style="margin-top: 12px;">
+          <span class="code-label">Sample Payload Contract (Visual Only)</span>
+          <pre id="int-modal-payload"></pre>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-modal>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/integrations.js"></script>
+</body>
+</html>

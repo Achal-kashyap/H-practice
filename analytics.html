@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics – FOCUSFLOW</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
+          <a href="syllabus.html" class="nav-item" data-page="syllabus">Exam Syllabus</a>
+          <a href="planner.html" class="nav-item" data-page="planner">Study Planner</a>
+          <a href="pomodoro.html" class="nav-item" data-page="pomodoro">Pomodoro Timer</a>
+          <a href="tasks.html" class="nav-item" data-page="tasks">Task Manager</a>
+          <a href="notes.html" class="nav-item" data-page="notes">Revision Notes</a>
+          <a href="grades.html" class="nav-item" data-page="grades">Grades &amp; GPA</a>
+          <a href="analytics.html" class="nav-item" data-page="analytics">Analytics</a>
+          <a href="habits.html" class="nav-item" data-page="habits">Habit Tracker</a>
+          <a href="journal.html" class="nav-item" data-page="journal">Study Journal</a>
+          <a href="resources.html" class="nav-item" data-page="resources">Study Resources</a>
+          <a href="integrations.html" class="nav-item" data-page="integrations">API &amp; Sync Hub</a>
+          <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-profile-link">
+          <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">Maya Chen</span>
+            <span class="sidebar-user-goal" id="sidebar-user-goal">B.S. Computer Science</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <a href="index.html" class="topbar-home-link">Home</a>
+            <span>/</span>
+            <strong>Analytics</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost btn-sm topbar-home-btn">&larr; Home</a>
+          <a href="pomodoro.html" class="btn btn-primary btn-sm">Log New Focus Sprint</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="page-header">
+          <div>
+            <h1 class="page-title">Productivity Analytics</h1>
+            <p class="page-subtitle">Live study metrics across sessions, tasks, and habits.</p>
+          </div>
+        </section>
+
+        <!-- Top Metrics -->
+        <section class="analytics-kpi-grid">
+          <article class="surface-card">
+            <span class="kpi-label">Total Study Time</span>
+            <strong class="mono-num analytics-big" id="an-total-time">0.0h</strong>
+            <span class="kpi-meta" id="an-total-mins">0 minutes total</span>
+          </article>
+          <article class="surface-card">
+            <span class="kpi-label">Daily Focus Sessions</span>
+            <strong class="mono-num analytics-big" id="an-daily-sessions">0</strong>
+            <span class="kpi-meta">Pomodoro sprints today</span>
+          </article>
+          <article class="surface-card">
+            <span class="kpi-label">Weekly Study Hours</span>
+            <strong class="mono-num analytics-big" id="an-weekly-hours">0.0h</strong>
+            <span class="kpi-meta">Monday through Sunday</span>
+          </article>
+          <article class="surface-card">
+            <span class="kpi-label">Study Consistency</span>
+            <strong class="mono-num analytics-big" id="an-consistency" style="color: var(--mint);">0 / 7</strong>
+            <span class="kpi-meta">Active days this week</span>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="analytics-charts-grid">
+          <!-- Weekly Hours Pure CSS Bar Chart -->
+          <article class="surface-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">Weekly Study Hours</h2>
+              <span class="meta-line">Hours per day</span>
+            </div>
+            <div class="analytics-bar-chart" id="an-weekly-chart"></div>
+          </article>
+
+          <!-- Circular Indicators: Productivity Score & Task Completion -->
+          <article class="surface-card rings-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">Performance Gauges</h2>
+              <span class="meta-line">Live composite metrics</span>
+            </div>
+            <div class="rings-row">
+              <div class="gauge-box">
+                <div class="circular-gauge" id="gauge-productivity">
+                  <span class="mono-num gauge-val" id="an-prod-score">0%</span>
+                </div>
+                <strong>Daily Productivity Score</strong>
+                <span>Focus · Tasks · Habits</span>
+              </div>
+              <div class="gauge-box">
+                <div class="circular-gauge" id="gauge-tasks">
+                  <span class="mono-num gauge-val" id="an-task-rate">0%</span>
+                </div>
+                <strong>Task Completion Rate</strong>
+                <span id="an-task-ratio">0 / 0 completed</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Subject Distribution + Focus History -->
+        <section class="analytics-charts-grid">
+          <article class="surface-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">Subject-Wise Study Distribution</h2>
+              <span class="meta-line">Share of logged minutes</span>
+            </div>
+            <div class="subject-bars" id="an-subject-bars"></div>
+          </article>
+
+          <article class="surface-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">Focus Session History</h2>
+              <span class="meta-line" id="an-history-count">0 entries</span>
+            </div>
+            <div class="history-table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="an-history-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/analytics.js"></script>
+</body>
+</html>

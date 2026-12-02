@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Planner – FOCUSFLOW</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/planner.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
+          <a href="syllabus.html" class="nav-item" data-page="syllabus">Exam Syllabus</a>
+          <a href="planner.html" class="nav-item" data-page="planner">Study Planner</a>
+          <a href="pomodoro.html" class="nav-item" data-page="pomodoro">Pomodoro Timer</a>
+          <a href="tasks.html" class="nav-item" data-page="tasks">Task Manager</a>
+          <a href="notes.html" class="nav-item" data-page="notes">Revision Notes</a>
+          <a href="grades.html" class="nav-item" data-page="grades">Grades &amp; GPA</a>
+          <a href="analytics.html" class="nav-item" data-page="analytics">Analytics</a>
+          <a href="habits.html" class="nav-item" data-page="habits">Habit Tracker</a>
+          <a href="journal.html" class="nav-item" data-page="journal">Study Journal</a>
+          <a href="resources.html" class="nav-item" data-page="resources">Study Resources</a>
+          <a href="integrations.html" class="nav-item" data-page="integrations">API &amp; Sync Hub</a>
+          <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-profile-link">
+          <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">Maya Chen</span>
+            <span class="sidebar-user-goal" id="sidebar-user-goal">B.S. Computer Science</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <a href="index.html" class="topbar-home-link">Home</a>
+            <span>/</span>
+            <strong>Study Planner</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost btn-sm topbar-home-btn">&larr; Home</a>
+          <button type="button" class="btn btn-primary btn-sm" id="add-session-btn">+ Add Study Session</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="page-header">
+          <div>
+            <h1 class="page-title">Smart Study Planner</h1>
+            <p class="page-subtitle">Schedule color-coded focus blocks across your week.</p>
+          </div>
+
+          <div class="planner-controls">
+            <div class="filter-bar" role="tablist" aria-label="Calendar view mode">
+              <button type="button" class="filter-btn active" data-view="weekly">Weekly Calendar</button>
+              <button type="button" class="filter-btn" data-view="daily">Today &amp; Upcoming</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Color-Coded Subject Legend -->
+        <section class="surface-subtle subject-legend" aria-label="Subject color legend">
+          <span class="subject-tag"><span class="subject-swatch" style="background:#4353FF;"></span>Mathematics</span>
+          <span class="subject-tag"><span class="subject-swatch" style="background:#0EA586;"></span>Physics</span>
+          <span class="subject-tag"><span class="subject-swatch" style="background:#7C3AED;"></span>Computer Science</span>
+          <span class="subject-tag"><span class="subject-swatch" style="background:#F59E0B;"></span>Programming</span>
+          <span class="subject-tag"><span class="subject-swatch" style="background:#F25F5C;"></span>English</span>
+          <span class="subject-tag"><span class="subject-swatch" style="background:#0891B2;"></span>Chemistry</span>
+        </section>
+
+        <!-- Weekly Calendar View -->
+        <section id="weekly-view-section" class="surface-card calendar-shell">
+          <div class="section-heading-row">
+            <h2 class="section-title">Weekly Study Calendar</h2>
+            <span class="meta-line" id="planner-week-summary">0 sessions planned</span>
+          </div>
+          <div class="weekly-grid-scroll">
+            <div class="weekly-grid" id="weekly-calendar-grid"></div>
+          </div>
+        </section>
+
+        <!-- Today & Upcoming View -->
+        <section class="planner-two-col">
+          <article class="surface-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">Today's Schedule</h2>
+              <span class="meta-line" id="today-count-label">0 blocks</span>
+            </div>
+            <div class="session-stack" id="today-session-list"></div>
+          </article>
+
+          <article class="surface-card">
+            <div class="section-heading-row">
+              <h2 class="section-title">All Upcoming Sessions</h2>
+              <span class="meta-line" id="upcoming-count-label">0 blocks</span>
+            </div>
+            <div class="session-stack" id="upcoming-session-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Study Session Modal -->
+  <div class="modal-backdrop" id="session-modal" aria-hidden="true" role="dialog" aria-labelledby="session-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="session-modal-title">Add Study Session</h2>
+        <button type="button" class="btn-icon" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form id="session-form">
+        <input type="hidden" id="session-id" />
+        <div class="form-grid">
+          <div class="form-field full">
+            <label class="form-label" for="session-title">Session Topic / Title</label>
+            <input class="form-input" id="session-title" type="text" required placeholder="e.g. Calculus Integration Practice" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="session-subject">Subject</label>
+            <select class="form-select" id="session-subject" required>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Programming">Programming</option>
+              <option value="English">English</option>
+              <option value="Chemistry">Chemistry</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="session-priority">Priority</label>
+            <select class="form-select" id="session-priority" required>
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="session-date">Date</label>
+            <input class="form-input" id="session-date" type="date" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="session-time">Start Time</label>
+            <input class="form-input" id="session-time" type="time" required value="14:00" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="session-duration">Duration (minutes)</label>
+            <input class="form-input" id="session-duration" type="number" min="10" max="360" step="5" required value="60" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="session-desc">Description &amp; Study Goals</label>
+            <textarea class="form-textarea" id="session-desc" placeholder="Chapters, problem sets, or learning outcomes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-session-btn">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Syllabus Divider – FOCUSFLOW</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/syllabus.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
+          <a href="syllabus.html" class="nav-item" data-page="syllabus">Exam Syllabus</a>
+          <a href="planner.html" class="nav-item" data-page="planner">Study Planner</a>
+          <a href="pomodoro.html" class="nav-item" data-page="pomodoro">Pomodoro Timer</a>
+          <a href="tasks.html" class="nav-item" data-page="tasks">Task Manager</a>
+          <a href="notes.html" class="nav-item" data-page="notes">Revision Notes</a>
+          <a href="grades.html" class="nav-item" data-page="grades">Grades &amp; GPA</a>
+          <a href="analytics.html" class="nav-item" data-page="analytics">Analytics</a>
+          <a href="habits.html" class="nav-item" data-page="habits">Habit Tracker</a>
+          <a href="journal.html" class="nav-item" data-page="journal">Study Journal</a>
+          <a href="resources.html" class="nav-item" data-page="resources">Study Resources</a>
+          <a href="integrations.html" class="nav-item" data-page="integrations">API &amp; Sync Hub</a>
+          <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-profile-link">
+          <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebar-user-name">Maya Chen</span>
+            <span class="sidebar-user-goal" id="sidebar-user-goal">B.S. Computer Science</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <a href="index.html" class="topbar-home-link">Home</a>
+            <span>/</span>
+            <strong>Exam Syllabus Divider</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-ghost btn-sm topbar-home-btn">&larr; Home</a>
+          <button type="button" class="btn btn-primary btn-sm" id="open-syllabus-modal-btn">+ Add Exam Syllabus</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="page-header">
+          <div>
+            <h1 class="page-title">Exam Syllabus Divider</h1>
+            <p class="page-subtitle">Split exam chapters into daily study targets and sync today’s units to your planner.</p>
+          </div>
+        </section>
+
+        <!-- Summary KPI Strip -->
+        <section class="syllabus-kpi-grid" aria-label="Exam Readiness Summary">
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Active Exams</span>
+            <strong class="kpi-value mono-num" id="syl-count">0</strong>
+            <span class="kpi-meta">Tracked syllabi</span>
+          </article>
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Next Exam In</span>
+            <strong class="kpi-value mono-num" id="syl-next-days" style="color: var(--coral);">--</strong>
+            <span class="kpi-meta" id="syl-next-name">No upcoming exam</span>
+          </article>
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Remaining Chapters</span>
+            <strong class="kpi-value mono-num" id="syl-remaining">0</strong>
+            <span class="kpi-meta">Divided across study days</span>
+          </article>
+          <article class="surface-card kpi-card">
+            <span class="kpi-label">Today’s Divided Load</span>
+            <strong class="kpi-value mono-num" id="syl-today-load" style="color: var(--violet);">0 units</strong>
+            <span class="kpi-meta">Ready to sync to planner</span>
+          </article>
+        </section>
+
+        <!-- Main Syllabus Workspace -->
+        <section class="syllabus-layout">
+          <div class="syllabus-list-col" id="syllabus-list"></div>
+
+          <aside class="syllabus-side-col">
+            <div class="surface-card division-preview-card">
+              <div class="section-heading-row">
+                <div>
+                  <span class="meta-line">Auto-Divided Daily Schedule</span>
+                  <h2 class="section-title" id="division-selected-title">Select an Exam</h2>
+                </div>
+              </div>
+              <div id="division-buckets-container" class="division-buckets"></div>
+              <div class="division-actions">
+                <button type="button" class="btn btn-primary" id="sync-today-planner-btn">Send Today’s Units to Study Planner</button>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Exam Syllabus Modal -->
+  <div class="modal-backdrop" id="syllabus-modal" aria-hidden="true" role="dialog" aria-labelledby="syllabus-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="syllabus-modal-title">Add Exam Syllabus</h2>
+        <button type="button" class="btn-icon" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form id="syllabus-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label class="form-label" for="syl-title">Exam Title</label>
+            <input class="form-input" id="syl-title" type="text" required placeholder="e.g. Operating Systems Midterm" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="syl-subject">Subject</label>
+            <select class="form-select" id="syl-subject">
+              <option value="Computer Science">Computer Science</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="Programming">Programming</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="syl-date">Exam Date</label>
+            <input class="form-input" id="syl-date" type="date" required />
+          </div>
+          <div class="form-field full">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <label class="form-label" for="syl-topics">Syllabus Chapters / Topics (one per line or comma-separated)</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="load-sample-syl-btn">Load Sample Topics</button>
+            </div>
+            <textarea class="form-textarea" id="syl-topics" required placeholder="Process Scheduling&#10;Threads &amp; Concurrency&#10;Deadlocks &amp; Banker’s Algorithm&#10;Virtual Memory &amp; Paging&#10;File Systems"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Divide Syllabus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/syllabus.js"></script>
+</body>
+</html>

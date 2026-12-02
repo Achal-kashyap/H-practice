@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOCUSFLOW – Smart Study Planner &amp; Pomodoro Tracker</title>
+  <meta name="description" content="Plan smarter, focus deeper, and divide exam syllabi into calm daily study sprints with FOCUSFLOW." />
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <header class="home-header" id="home-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <span>FOCUSFLOW</span>
+      </a>
+
+      <nav class="home-nav" id="home-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="home-nav-link active">Home</a>
+        <a href="overview.html" class="home-nav-link">Overview</a>
+        <a href="syllabus.html" class="home-nav-link">Syllabus</a>
+        <a href="planner.html" class="home-nav-link">Planner</a>
+        <a href="pomodoro.html" class="home-nav-link">Pomodoro</a>
+        <a href="grades.html" class="home-nav-link">Grades</a>
+        <a href="faq.html" class="home-nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-cta-group">
+        <button type="button" class="btn btn-ghost btn-sm" id="open-login-btn">Sign In</button>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Workspace</a>
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="home-container hero-grid">
+        <div class="hero-copy reveal-up">
+          <p class="hero-kicker">Exam Syllabus Divider · Planner &amp; Pomodoro</p>
+          <h1 class="hero-title">MAKE <span class="hero-accent-text">EVERY MINUTE</span> COUNT.</h1>
+          <p class="hero-subtitle">
+            Divide overwhelming exam syllabi into calm daily focus sprints, balance weekly study blocks, and track progress in one clean workspace.
+          </p>
+
+          <div class="hero-actions">
+            <a href="syllabus.html" class="btn btn-primary hero-primary-btn">Divide Exam Syllabus</a>
+            <a href="dashboard.html" class="btn btn-secondary">Open Dashboard</a>
+          </div>
+
+          <div class="hero-stats-ledger">
+            <div class="hero-stat">
+              <strong class="mono-num" data-counter="25" data-suffix=" min">25 min</strong>
+              <span>Focus cycle</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="mono-num" data-counter="94" data-suffix="%">94%</strong>
+              <span>On-time readiness</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="mono-num" data-counter="16" data-suffix=" Pages">16 Pages</strong>
+              <span>Connected tools</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal-up">
+          <figure class="hero-atelier-frame">
+            <img src="assets/images/daylight_study_atelier.jpg" alt="Sunlit birch study desk with open notebook and ceramic cup" class="hero-atelier-img" />
+          </figure>
+
+          <!-- Live Desk Timer + Index Slips -->
+          <div class="hero-desk-dock">
+            <div class="hero-timer-card" aria-label="Interactive Hero Pomodoro Preview">
+              <div class="hero-timer-top">
+                <div class="meta-line">
+                  <span style="font-weight: 600; color: var(--text-primary);">Desk Timer</span>
+                  <span class="meta-sep">·</span>
+                  <span id="hero-timer-mode-label">Deep Focus</span>
+                </div>
+                <div class="filter-bar" role="tablist" aria-label="Hero timer mode">
+                  <button type="button" class="filter-btn active" id="hero-mode-focus" data-hero-mode="focus">25m Focus</button>
+                  <button type="button" class="filter-btn" id="hero-mode-recall" data-hero-mode="recall">15m Recall</button>
+                  <button type="button" class="filter-btn" id="hero-mode-break" data-hero-mode="break">5m Break</button>
+                </div>
+              </div>
+
+              <div class="hero-dial-row">
+                <div class="hero-timer-ring-wrap">
+                  <svg class="hero-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+                    <circle class="ring-dial-ticks" cx="80" cy="80" r="72"></circle>
+                    <circle class="ring-bg" cx="80" cy="80" r="64"></circle>
+                    <circle class="ring-progress" id="hero-ring-progress" cx="80" cy="80" r="64"></circle>
+                  </svg>
+                  <div class="hero-timer-readout">
+                    <span class="hero-time mono-num" id="hero-time-display">25:00</span>
+                    <span class="hero-session-sub" id="hero-session-sub">Session 01</span>
+                  </div>
+                </div>
+
+                <div class="hero-dial-meta">
+                  <p class="dial-subject-name">Mathematics · Eigenvalues</p>
+                  <p class="dial-note">Live timer preview. Press Start to test.</p>
+                  <div class="hero-timer-controls">
+                    <button type="button" class="btn btn-primary btn-sm" id="hero-timer-toggle">Start</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="hero-timer-reset">Reset</button>
+                    <a href="pomodoro.html" class="btn btn-ghost btn-sm">Full Timer</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-index-slips">
+              <div class="index-slip">
+                <span class="subject-swatch" style="background-color: #4353FF;"></span>
+                <div>
+                  <strong>Linear Algebra Set 6</strong>
+                  <span>Mathematics · Due Today</span>
+                </div>
+              </div>
+              <div class="index-slip">
+                <span class="subject-swatch" style="background-color: #F25F5C;"></span>
+                <div>
+                  <strong>AVL Tree Lab Sprint</strong>
+                  <span>Computer Science · 90m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. CORE WORKSPACE -->
+    <section id="overview" class="home-section alt-band reveal-on-scroll">
+      <div class="home-container">
+        <div class="section-intro">
+          <p class="section-eyebrow">01 · Core Workspace</p>
+          <h2 class="section-heading">Connected study tools built for exam clarity</h2>
+        </div>
+
+        <div class="bento-grid stagger-children">
+          <a href="syllabus.html" class="bento-card bento-spotlight bento-wide">
+            <div>
+              <div class="bento-meta">Exam Syllabus Divider</div>
+              <h3>Divide an exam syllabus across remaining days</h3>
+              <p>Split pending chapters into balanced daily targets with Pomodoro estimates and one-click planner sync.</p>
+            </div>
+            <span class="bento-link">Open Syllabus Divider &rarr;</span>
+          </a>
+
+          <a href="pomodoro.html" class="bento-card">
+            <div>
+              <div class="bento-meta">Pomodoro Timer</div>
+              <h3>Custom focus cycles</h3>
+              <p>25/5/15 sprint intervals with gentle chimes and automatic subject logging.</p>
+            </div>
+            <span class="bento-link">Launch Timer &rarr;</span>
+          </a>
+
+          <a href="planner.html" class="bento-card">
+            <div>
+              <div class="bento-meta">Study Planner</div>
+              <h3>Color-coded week grid</h3>
+              <p>Time-block subjects, priorities, and sessions across your weekly schedule.</p>
+            </div>
+            <span class="bento-link">Open Planner &rarr;</span>
+          </a>
+
+          <a href="notes.html" class="bento-card">
+            <div>
+              <div class="bento-meta">Revision Notes</div>
+              <h3>Active recall flip cards</h3>
+              <p>Test key definitions and isolate weak topics before exam day.</p>
+            </div>
+            <span class="bento-link">Open Notes &rarr;</span>
+          </a>
+
+          <a href="grades.html" class="bento-card">
+            <div>
+              <div class="bento-meta">Grades &amp; GPA</div>
+              <h3>Semester GPA tracker</h3>
+              <p>Track course credits, scores, and target GPA across every subject.</p>
+            </div>
+            <span class="bento-link">Open Grades &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. INTERACTIVE EXAM SYLLABUS DIVIDER -->
+    <section id="syllabus-preview" class="home-section reveal-on-scroll">
+      <div class="home-container split-showcase">
+        <div class="showcase-copy">
+          <p class="section-eyebrow">02 · Syllabus Solver</p>
+          <h2 class="section-heading">Divide any syllabus by days left</h2>
+          <p class="section-lead">Pick a sample course and slide remaining days to preview your daily chapter split.</p>
+
+          <div class="syllabus-demo-controls">
+            <div class="filter-bar" id="home-syl-presets" role="tablist" aria-label="Sample exam syllabus">
+              <button type="button" class="filter-btn active" data-syl="linalg">Linear Algebra</button>
+              <button type="button" class="filter-btn" data-syl="algo">Algorithms</button>
+              <button type="button" class="filter-btn" data-syl="chem">Organic Chem</button>
+            </div>
+
+            <div class="slider-head">
+              <label for="home-syl-days-range">Days before exam</label>
+              <span class="mono-num" id="home-syl-days-val" style="color: var(--violet);">4 days</span>
+            </div>
+            <input type="range" id="home-syl-days-range" class="syl-range" min="2" max="8" value="4" />
+          </div>
+
+          <a href="syllabus.html" class="btn btn-primary">Open Full Divider &rarr;</a>
+        </div>
+
+        <div class="surface-card showcase-panel">
+          <div class="section-heading-row">
+            <div>
+              <h3 class="section-title" id="home-syl-title">Linear Algebra Midterm Plan</h3>
+              <span class="meta-line" id="home-syl-summary">8 chapters divided across 4 days</span>
+            </div>
+            <span class="api-status-pill">Auto-Balanced</span>
+          </div>
+          <div class="syl-split-preview" id="home-syl-split-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. STUDY PLANNER PREVIEW -->
+    <section id="planner-preview" class="home-section alt-band reveal-on-scroll">
+      <div class="home-container split-showcase">
+        <div class="showcase-copy">
+          <p class="section-eyebrow">03 · Study Planner</p>
+          <h2 class="section-heading">Calm, color-coded study blocks</h2>
+          <p class="section-lead">Preview how subjects balance cleanly across study days.</p>
+
+          <figure class="editorial-inset-photo">
+            <img src="assets/images/tactile_desk_flatlay.jpg" alt="Stationery flatlay of index cards, notebook, pen, and analog clock" />
+          </figure>
+        </div>
+
+        <div class="surface-card showcase-panel">
+          <div class="section-heading-row">
+            <div>
+              <h3 class="section-title" id="home-planner-day-title">Monday Study Schedule</h3>
+              <span class="meta-line" id="home-planner-hours">3.2 hrs planned</span>
+            </div>
+            <div class="filter-bar" id="home-planner-tabs" role="tablist" aria-label="Preview study day">
+              <button type="button" class="filter-btn active" data-day="mon">Mon</button>
+              <button type="button" class="filter-btn" data-day="wed">Wed</button>
+              <button type="button" class="filter-btn" data-day="fri">Fri</button>
+            </div>
+          </div>
+          <div class="preview-session-list" id="home-planner-list"></div>
+          <div class="showcase-cta-row">
+            <a href="planner.html" class="btn btn-primary btn-sm">Open Study Planner</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. TASKS & WEEKLY OUTPUT -->
+    <section class="home-section reveal-on-scroll">
+      <div class="home-container two-panel-grid">
+        <div class="surface-card">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-eyebrow">04 · Tasks</p>
+              <h2 class="section-title">Assignment Checklist</h2>
+            </div>
+            <span class="mono-num meta-line" id="home-task-progress-label">1 / 4 Done</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 16px;">
+            <div class="progress-fill" id="home-task-progress-bar" style="width: 25%;"></div>
+          </div>
+          <div class="demo-task-list" id="home-demo-tasks"></div>
+          <div style="margin-top: 18px;">
+            <a href="tasks.html" class="btn btn-secondary btn-sm">Open Task Manager</a>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-eyebrow">05 · Weekly Output</p>
+              <h2 class="section-title">Study Hours by Day</h2>
+            </div>
+            <span class="mono-num meta-line" style="color: var(--mint); font-weight: 600;">22.4 hrs total</span>
+          </div>
+          <div class="mini-bar-chart" id="home-weekly-chart" aria-label="Weekly study hours chart"></div>
+          <div class="meta-line" style="margin-top: 16px; justify-content: space-between;">
+            <span>Avg: 3.2 hrs / day</span>
+            <a href="analytics.html" style="color: var(--violet); font-weight: 600;">Explore Analytics &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. HABIT CONSISTENCY -->
+    <section class="home-section alt-band reveal-on-scroll">
+      <div class="home-container split-showcase">
+        <div class="showcase-copy">
+          <p class="section-eyebrow">06 · Habit Grid</p>
+          <h2 class="section-heading">Build steady daily study streaks</h2>
+          <p class="section-lead">Track core habits Monday through Sunday alongside your tasks and Pomodoro sessions—saved locally in your browser.</p>
+          <div style="margin-top: 22px;">
+            <a href="habits.html" class="btn btn-secondary">Open Habit Tracker &rarr;</a>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-heading-row">
+            <h3 class="section-title">Weekly Habit Grid</h3>
+            <span class="meta-line">Click cells to test</span>
+          </div>
+          <div class="preview-habit-table" id="home-habit-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. STUDENT PERSPECTIVES -->
+    <section class="home-section reveal-on-scroll">
+      <div class="home-container">
+        <div class="section-intro">
+          <p class="section-eyebrow">07 · Student Perspectives</p>
+          <h2 class="section-heading">Trusted through midterms and finals</h2>
+        </div>
+
+        <div class="testimonial-grid stagger-children">
+          <article class="surface-card testimonial-card">
+            <p class="testimonial-quote">"Pairing lab blocks with 25-minute Pomodoro sprints cut late-night cramming in half."</p>
+            <div class="testimonial-author">
+              <img src="assets/images/avatar_maya.jpg" alt="Maya Chen portrait" />
+              <div>
+                <strong>Maya Chen</strong>
+                <span>B.S. Computer Science</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card testimonial-card">
+            <p class="testimonial-quote">"Seeing weekly hours by subject showed where my time actually went. Total game changer."</p>
+            <div class="testimonial-author">
+              <img src="assets/images/avatar_liam.jpg" alt="Liam Patel portrait" />
+              <div>
+                <strong>Liam Patel</strong>
+                <span>Mechanical Engineering</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card testimonial-card">
+            <p class="testimonial-quote">"The habit grid and revision cards kept my exam prep organized in one calm space."</p>
+            <div class="testimonial-author">
+              <img src="assets/images/avatar_priya.jpg" alt="Priya Nair portrait" />
+              <div>
+                <strong>Priya Nair</strong>
+                <span>Pre-Med Biology</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="home-section alt-band reveal-on-scroll">
+      <div class="home-container">
+        <div class="final-cta-box">
+          <p class="section-eyebrow" style="color: #99F6E4;">Begin Today</p>
+          <h2>Build a calm, measurable study rhythm.</h2>
+          <p>Start immediately in your browser—no sign-up walls or clutter.</p>
+          <div class="final-cta-actions">
+            <a href="dashboard.html" class="btn btn-cta-light">Open Workspace</a>
+            <a href="pomodoro.html" class="btn btn-cta-outline">Start Focus Sprint</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="home-footer">
+    <div class="home-container footer-grid">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>FOCUSFLOW</span>
+        </a>
+        <p>Smart study planner, syllabus divider, and Pomodoro tracker built for calm academic focus.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Planning</h4>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="syllabus.html">Exam Syllabus</a>
+        <a href="planner.html">Study Planner</a>
+        <a href="pomodoro.html">Pomodoro Timer</a>
+        <a href="tasks.html">Task Manager</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tracking</h4>
+        <a href="notes.html">Revision Notes</a>
+        <a href="grades.html">Grades &amp; GPA</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="habits.html">Habit Tracker</a>
+        <a href="journal.html">Study Journal</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="overview.html">Platform Overview</a>
+        <a href="resources.html">Study Resources</a>
+        <a href="integrations.html">API &amp; Sync Hub</a>
+        <a href="faq.html">Guide &amp; FAQ</a>
+        <a href="profile.html">Profile &amp; Settings</a>
+      </div>
+    </div>
+    <div class="home-container footer-bottom">
+      <span>&copy; 2026 FOCUSFLOW Academic Productivity Suite.</span>
+      <span>Local-first browser workspace.</span>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="login-modal" aria-hidden="true" role="dialog" aria-labelledby="login-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="login-modal-title">Student Workspace Sign-In</h2>
+        <button type="button" class="btn-icon" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form id="login-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label class="form-label" for="login-name">Full Name</label>
+            <input class="form-input" id="login-name" type="text" required placeholder="e.g. Maya Chen" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="login-email">University Email</label>
+            <input class="form-input" id="login-email" type="email" required placeholder="name@university.edu" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="login-major">Program / Major</label>
+            <input class="form-input" id="login-major" type="text" placeholder="e.g. B.S. Computer Science" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Continue to Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>
