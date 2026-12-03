@@ -6,6 +6,7 @@
   <title>Smart Study Planner – FOCUSFLOW</title>
   <link rel="stylesheet" href="css/shared.css" />
   <link rel="stylesheet" href="css/planner.css" />
+  <link rel="stylesheet" href="css/ai-chat.css">
 </head>
 <body>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
@@ -22,7 +23,6 @@
           </span>
           <span>FOCUSFLOW</span>
         </a>
-
         <nav class="sidebar-nav">
           <a href="index.html" class="nav-item nav-home-item" data-page="home">&larr; Back to Home</a>
           <a href="dashboard.html" class="nav-item" data-page="dashboard">Dashboard</a>
@@ -40,7 +40,6 @@
           <a href="profile.html" class="nav-item" data-page="profile">Profile &amp; Settings</a>
         </nav>
       </div>
-
       <div class="sidebar-footer">
         <a href="profile.html" class="sidebar-profile-link">
           <img id="sidebar-avatar" class="sidebar-avatar" src="assets/images/avatar_maya.jpg" alt="Student avatar" />
@@ -189,6 +188,30 @@
       </form>
     </div>
   </div>
+  
+<section class="ai-chat">
+    <div class="ai-header">
+        <h2>AI Study Assistant</h2>
+        <p>Ask anything about your studies</p>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+        <div class="ai-message">
+            Hello! How can I help you with your studies today?
+        </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+        <input
+            type="text"
+            id="userQuestion"
+            placeholder="Ask your question..."
+            required
+        >
+
+        <button type="submit" id="askBtn">Send</button>
+    </form>
+</section>
 
   <script defer src="js/shared.js"></script>
   <script defer src="js/planner.js"></script>

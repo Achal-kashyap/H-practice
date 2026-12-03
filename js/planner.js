@@ -318,3 +318,57 @@ document.addEventListener('DOMContentLoaded', function () {
 
   renderPlanner();
 });
+
+
+
+
+const chatForm = document.getElementById("chatForm");
+
+if (chatForm) {
+    chatForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const question = document.getElementById("userQuestion").value;
+        const chatBox = document.getElementById("chatBox");
+        const button = document.getElementById("askBtn");
+
+        const userMessage = document.createElement("div");
+        userMessage.className = "user-message";
+        userMessage.textContent = question;
+
+        chatBox.appendChild(userMessage);
+
+        document.getElementById("userQuestion").value = "";
+
+        const loading = document.createElement("div");
+        loading.className = "ai-message";
+        loading.textContent = "Thinking...";
+        chatBox.appendChild(loading);
+
+        button.disabled = true;
+
+        try {
+            const response = await fetch("/api/generate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Request failed");
+            }
+
+            loading.textContent = data.answer;
+
+        } catch (error) {
+            loading.textContent = error.message;
+        }
+
+        button.disabled = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
