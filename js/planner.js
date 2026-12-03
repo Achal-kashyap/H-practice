@@ -321,54 +321,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-
-const chatForm = document.getElementById("chatForm");
-
-if (chatForm) {
-    chatForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const question = document.getElementById("userQuestion").value;
-        const chatBox = document.getElementById("chatBox");
-        const button = document.getElementById("askBtn");
-
-        const userMessage = document.createElement("div");
-        userMessage.className = "user-message";
-        userMessage.textContent = question;
-
-        chatBox.appendChild(userMessage);
-
-        document.getElementById("userQuestion").value = "";
-
-        const loading = document.createElement("div");
-        loading.className = "ai-message";
-        loading.textContent = "Thinking...";
-        chatBox.appendChild(loading);
-
-        button.disabled = true;
-
-        try {
-            const response = await fetch("/api/generate", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ question: question })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || "Request failed");
-            }
-
-            loading.textContent = data.answer;
-
-        } catch (error) {
-            loading.textContent = error.message;
-        }
-
-        button.disabled = false;
-        chatBox.scrollTop = chatBox.scrollHeight;
+try {
+    const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            question: question
+        })
     });
+
+    const text = await response.text();
+
+    let data;
+
+    try {
+        data = JSON.parse(text);
+    } catch {
+        throw new Error(
+            "Server ne valid JSON nahi bheja. Status: " + response.status
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || "API request failed");
+    }
+
+    loading.textContent = data.answer;
+
+} catch (error) {
+    loading.textContent = "Error: " + error.message;
+    console.log(error);
+
+} finally {
+    button.disabled = false;
 }
