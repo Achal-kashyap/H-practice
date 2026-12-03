@@ -1,0 +1,16 @@
+
+{
+  "name": "h-practice",
+  "version": "1.0.0",
+  "description": "AI powered study planner",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "groq-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^48.0.0"
+  }
+}
